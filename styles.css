@@ -1,0 +1,280 @@
+/* =========================================================
+   NÉCTAR — design tokens
+   Paper: warm kraft, echoing the printed carta.
+   Accents pulled straight from the desserts themselves:
+   maracuyá orange, frutos-rojos wine, lima crumble green.
+   ========================================================= */
+:root{
+  --paper:        #EDE2CC;
+  --paper-deep:   #E4D6B8;
+  --ink:          #3A2A1E;
+  --ink-soft:     #5C4736;
+  --ink-faint:    #8A755C;
+  --line:         #C9B48B;
+  --maracuya:     #C9711F;
+  --frutos-rojos: #7C2233;
+  --lima:         #74773F;
+
+  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+  --max-w: 780px;
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+
+body{
+  margin:0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  /* subtle kraft-paper grain, no image asset required */
+  background-image:
+    radial-gradient(ellipse at 15% 10%, rgba(255,255,255,0.10), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(0,0,0,0.05), transparent 55%),
+    repeating-radial-gradient(circle at 50% 50%, rgba(58,42,30,0.025) 0, rgba(58,42,30,0.025) 1px, transparent 1px, transparent 3px);
+}
+
+.skip-link{
+  position:absolute; left:-999px; top:auto;
+  background:var(--ink); color:var(--paper); padding:.6em 1em; z-index:10;
+}
+.skip-link:focus{ left:1em; top:1em; }
+
+a{ color: inherit; }
+
+/* ============================= COVER ============================= */
+.cover{
+  position: relative;
+  min-height: 100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+  padding: 2rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.cover__inner{
+  position:relative;
+  z-index:2;
+  max-width: 620px;
+}
+
+.cover__eyebrow{
+  font-family: var(--body);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-faint);
+  margin: 0 0 1.4rem;
+}
+
+.logotype{
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(4.2rem, 13vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+}
+.logotype__o{
+  color: var(--maracuya);
+}
+
+.logotype__flourish{
+  width: min(70%, 320px);
+  height: 22px;
+  color: var(--ink-faint);
+  margin: 0.6rem auto 1.6rem;
+  display:block;
+}
+
+.cover__tag{
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  margin: 0 0 2.2rem;
+}
+
+.cover__cta{
+  display:inline-block;
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--paper);
+  background: var(--ink);
+  text-decoration:none;
+  padding: 0.85em 1.8em;
+  border-radius: 2px;
+  transition: background-color .18s ease;
+}
+.cover__cta:hover{ background: var(--frutos-rojos); }
+.cover__cta:focus-visible{ outline: 2px solid var(--maracuya); outline-offset: 3px; }
+
+.cover__sprig{
+  position:absolute;
+  color: var(--ink-faint);
+  opacity: 0.55;
+  z-index:1;
+}
+.cover__sprig--right{
+  right: -20px; top: 0; height: 92%; width: auto;
+}
+.cover__sprig--left{
+  left: -10px; bottom: -10px; height: 55%; width: auto;
+}
+@media (max-width: 640px){
+  .cover__sprig{ opacity: 0.35; }
+  .cover__sprig--right{ height: 70%; }
+  .cover__sprig--left{ height: 38%; }
+}
+
+@media (prefers-reduced-motion: no-preference){
+  .logotype{
+    animation: rise 0.7s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .logotype__flourish path{
+    stroke-dasharray: 420;
+    stroke-dashoffset: 420;
+    animation: draw 1s 0.35s cubic-bezier(.3,.6,.2,1) forwards;
+  }
+  .cover__tag, .cover__cta, .cover__eyebrow{
+    animation: fade-up 0.6s 0.55s cubic-bezier(.2,.7,.2,1) both;
+  }
+}
+@keyframes rise{ from{ opacity:0; transform: translateY(14px);} to{opacity:1; transform:none;} }
+@keyframes fade-up{ from{ opacity:0; transform: translateY(8px);} to{opacity:1; transform:none;} }
+@keyframes draw{ to{ stroke-dashoffset: 0; } }
+
+/* ============================= MENU ============================= */
+.menu{
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 5rem 1.5rem 3rem;
+}
+
+.menu__head{
+  text-align:center;
+  margin-bottom: 3rem;
+}
+
+.menu__title{
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  margin: 0 0 0.4rem;
+}
+
+.menu__note{
+  font-family: var(--body);
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+  margin: 0;
+}
+
+.menu__list{
+  list-style:none;
+  margin:0; padding:0;
+}
+
+.dish{
+  display:flex;
+  gap: 1.4rem;
+  align-items:flex-start;
+  padding: 1.9rem 0;
+  border-top: 1px solid var(--line);
+}
+.dish:last-child{ border-bottom: 1px solid var(--line); }
+
+.dish__icon{
+  flex: none;
+  width: 52px;
+  height: 52px;
+  color: var(--ink-soft);
+  margin-top: 0.2rem;
+}
+.dish:nth-child(1) .dish__icon{ color: var(--maracuya); }
+.dish:nth-child(2) .dish__icon{ color: var(--frutos-rojos); }
+.dish:nth-child(3) .dish__icon{ color: var(--ink-soft); }
+.dish:nth-child(4) .dish__icon{ color: var(--lima); }
+
+.dish__body{ flex:1; min-width:0; }
+
+.dish__row{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.dish__name{
+  font-family: var(--display);
+  font-weight: 500;
+  font-style: italic;
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+.dish__price{
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.dish__desc{
+  font-family: var(--body);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 56ch;
+  margin: 0.5rem 0 0;
+}
+
+/* ============================= CLOSING ============================= */
+.closing{
+  background: var(--ink);
+  color: var(--paper);
+  padding: 4.5rem 1.5rem 3rem;
+  text-align:center;
+}
+
+.closing__line{
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 7vw, 3.6rem);
+  line-height: 1.05;
+  margin: 0 0 2.2rem;
+}
+
+.closing__order{ font-family: var(--body); }
+
+.closing__label{
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  color: #C9BBA6;
+}
+
+.closing__phones{
+  margin:0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.closing__phones a{ text-decoration: none; }
+.closing__phones a:hover{ text-decoration: underline; }
+.closing__phones span{ margin: 0 0.6em; color: #8A7A64; }
+
+@media (max-width: 480px){
+  .dish{ gap: 1rem; }
+  .dish__icon{ width: 42px; height: 42px; }
+}
